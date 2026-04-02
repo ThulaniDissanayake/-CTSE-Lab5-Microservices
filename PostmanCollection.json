@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "CTSE Lab 5 - Microservices via API Gateway",
+    "_postman_id": "7d9c2b9b-2d1a-4a6c-9f2e-1b7c9d1f8c55",
+    "description": "All requests go through API Gateway (8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Items - Get All",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items",
+        "header": []
+      }
+    },
+    {
+      "name": "Items - Add Item (raw string)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "\"Headphones\"" },
+        "url": "{{baseUrl}}/items"
+      }
+    },
+    {
+      "name": "Items - Get By Id (0)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items/0",
+        "header": []
+      }
+    },
+    {
+      "name": "Orders - Get All",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/orders",
+        "header": []
+      }
+    },
+    {
+      "name": "Orders - Create Order",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"item\": \"Laptop\",\n  \"quantity\": 2,\n  \"customerId\": \"C001\"\n}"
+        },
+        "url": "{{baseUrl}}/orders"
+      }
+    },
+    {
+      "name": "Orders - Get By Id (1)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/orders/1",
+        "header": []
+      }
+    },
+    {
+      "name": "Payments - Get All",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/payments",
+        "header": []
+      }
+    },
+    {
+      "name": "Payments - Process Payment",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": 1,\n  \"amount\": 1299.99,\n  \"method\": \"CARD\"\n}"
+        },
+        "url": "{{baseUrl}}/payments/process"
+      }
+    },
+    {
+      "name": "Payments - Get By Id (1)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/payments/1",
+        "header": []
+      }
+    }
+  ]
+}
